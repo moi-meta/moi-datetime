@@ -1,6 +1,8 @@
 # moi-datetime
 
-Use Gregorian and Jalali dates with IANA time zones in [moi](https://github.com/moi-meta/moi) 0.84.0 and later in the 0.x series. Install with `moi add moi-datetime@0.1.0`. The library is MIT licensed.
+Use [moi-datetime 0.2.0](https://github.com/moi-meta/moi-datetime/tree/v0.2.0) with [moi 0.85](https://github.com/moi-meta/moi/blob/v0.85.0/docs/sdk-upgrades.md). The catalog also admits 1.0.0-rc.1, 1.0.0-rc.2 and stable 1.0.x. For an older SDK, keep [0.1.0](https://github.com/moi-meta/moi-datetime/tree/v0.1.0) and its original pins.
+
+Use Gregorian and Jalali dates with IANA time zones in [moi](https://github.com/moi-meta/moi) 0.85.0 to 1.0.x. Install with `moi add moi-datetime@0.2.0`. The library is MIT licensed.
 
 ```scheme
 (import
