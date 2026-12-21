@@ -141,9 +141,7 @@
         "summary": "Use the fixed zero offset when converting POSIX seconds.",
         "returns": "UTC zone value.",
         "example": "@",
-        "signatures": [
-          []
-        ]
+        "signatures": []
       },
       "fixed-offset": {
         "summary": "Make a fixed zone east of UTC in seconds. Absolute value must be less than one day.",
@@ -170,9 +168,7 @@
         "summary": "Check the IANA data release used by this package.",
         "returns": "A version string.",
         "example": "@",
-        "signatures": [
-          []
-        ]
+        "signatures": []
       },
       "offset-at": {
         "summary": "Find the UTC offset at exact integer POSIX seconds.",
