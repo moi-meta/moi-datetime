@@ -1,0 +1,17 @@
+(import
+  moi
+  (open moi/test)
+  moi-datetime:dt
+  moi-datetime/zones:zones)
+
+(def tehran (zones/open "Asia/Tehran"))
+(def day (dt/local-date tehran 1710892800 :jalali))
+(expect (dt/format-date day :fa :long) => "۱ فروردین ۱۴۰۳")
+(expect (dt/local-time tehran 1710892800) => '(3 30 0))
+(def ny (zones/open "America/New_York"))
+(expect (= 1730615400 (dt/to-instant ny (dt/date :gregorian 2024 11 3) 1 30 0 :later)))
+(moi/log-line "PASS package probe")
+(defevent update [model event]
+  (on :tap [x y] => (+ model 1))
+  (else => model))
+(moi/run 0 update (fn [model] (moi/clear #x202629)))

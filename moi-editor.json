@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "libraries": {
+    "moi-datetime": {
+      "date": {
+        "summary": "Validate a Gregorian date (years 1–9999) or Jalali date (1278–1479).",
+        "returns": "An immutable civil date without a time zone.",
+        "example": "(@ :jalali 1403 12 30)",
+        "signatures": [
+          [
+            "calendar",
+            "year",
+            "month",
+            "day"
+          ]
+        ]
+      },
+      "date?": {
+        "summary": "Recognize a civil date created by this package.",
+        "returns": "Boolean.",
+        "example": "(@ day)",
+        "signatures": [
+          [
+            "value"
+          ]
+        ]
+      },
+      "date-calendar": {
+        "summary": "Read the calendar of a civil date.",
+        "returns": "The symbol gregorian or jalali.",
+        "example": "(@ day)",
+        "signatures": [
+          [
+            "date"
+          ]
+        ]
+      },
+      "date-year": {
+        "summary": "Read the year of a civil date.",
+        "returns": "A one-based integer.",
+        "example": "(@ day)",
+        "signatures": [
+          [
+            "date"
+          ]
+        ]
+      },
+      "date-month": {
+        "summary": "Read the month of a civil date.",
+        "returns": "A one-based integer.",
+        "example": "(@ day)",
+        "signatures": [
+          [
+            "date"
+          ]
+        ]
+      },
+      "date-day": {
+        "summary": "Read the day of a civil date.",
+        "returns": "A one-based integer.",
+        "example": "(@ day)",
+        "signatures": [
+          [
+            "date"
+          ]
+        ]
+      },
+      "convert": {
+        "summary": "Convert between Gregorian and Jalali calendars without changing the day. Rejects out-of-range years.",
+        "returns": "Civil date.",
+        "example": "(@ day :jalali)",
+        "signatures": [
+          [
+            "date",
+            "calendar"
+          ]
+        ]
+      },
+      "leap-year?": {
+        "summary": "Check whether the chosen calendar has 366 days for this year.",
+        "returns": "Boolean.",
+        "example": "(@ :jalali 1403)",
+        "signatures": [
+          [
+            "calendar",
+            "year"
+          ]
+        ]
+      },
+      "days-in-month": {
+        "summary": "Count the days of a one-based month, including any leap day.",
+        "returns": "Integer from 28 through 31.",
+        "example": "(@ :gregorian 2000 2)",
+        "signatures": [
+          [
+            "calendar",
+            "year",
+            "month"
+          ]
+        ]
+      },
+      "add-days": {
+        "summary": "Move by whole calendar days. This is separate from elapsed seconds across a clock change.",
+        "returns": "A new civil date.",
+        "example": "(@ day -1)",
+        "signatures": [
+          [
+            "date",
+            "days"
+          ]
+        ]
+      },
+      "add-months": {
+        "summary": "Move by calendar months and clamp the day to the last valid day of the result.",
+        "returns": "A new civil date.",
+        "example": "(@ day 12)",
+        "signatures": [
+          [
+            "date",
+            "months"
+          ]
+        ]
+      },
+      "format-date": {
+        "summary": "Render a date in its own calendar using en, en-US, fa or fa-IR. Styles are numeric (default) or long.",
+        "returns": "A localized string.",
+        "example": "(@ day :fa :long)",
+        "signatures": [
+          [
+            "date",
+            "locale"
+          ],
+          [
+            "date",
+            "locale",
+            "style"
+          ]
+        ]
+      },
+      "utc": {
+        "summary": "Use the fixed zero offset when converting POSIX seconds.",
+        "returns": "UTC zone value.",
+        "example": "@",
+        "signatures": [
+          []
+        ]
+      },
+      "fixed-offset": {
+        "summary": "Make a fixed zone east of UTC in seconds. Absolute value must be less than one day.",
+        "returns": "A time zone with no daylight saving.",
+        "example": "(@ 12600)",
+        "signatures": [
+          [
+            "seconds"
+          ]
+        ]
+      },
+      "zone": {
+        "summary": "Look up a case-sensitive IANA name in the matching binary database. For bundled rules use moi-datetime/zones.",
+        "returns": "A zone valid for 1900–2100 UTC.",
+        "example": "(@ data \"Asia/Tehran\")",
+        "signatures": [
+          [
+            "bytes",
+            "name"
+          ]
+        ]
+      },
+      "zone-version": {
+        "summary": "Check the IANA data release used by this package.",
+        "returns": "A version string.",
+        "example": "@",
+        "signatures": [
+          []
+        ]
+      },
+      "offset-at": {
+        "summary": "Find the UTC offset at exact integer POSIX seconds.",
+        "returns": "Signed seconds east of UTC.",
+        "example": "(@ zone 0)",
+        "signatures": [
+          [
+            "zone",
+            "instant"
+          ]
+        ]
+      },
+      "to-instant": {
+        "summary": "Resolve a local time. A skipped time always raises. For repeated times select earlier or later explicitly, or reject by default.",
+        "returns": "Exact POSIX seconds, excluding leap seconds.",
+        "example": "(@ zone day 1 30 0 :later)",
+        "signatures": [
+          [
+            "zone",
+            "date",
+            "hour",
+            "minute",
+            "second"
+          ],
+          [
+            "zone",
+            "date",
+            "hour",
+            "minute",
+            "second",
+            "overlap"
+          ]
+        ]
+      },
+      "local-date": {
+        "summary": "Find the local date at exact POSIX seconds. Calendar is gregorian or jalali.",
+        "returns": "A civil date.",
+        "example": "(@ zone 1710892800 :jalali)",
+        "signatures": [
+          [
+            "zone",
+            "instant",
+            "calendar"
+          ]
+        ]
+      },
+      "local-time": {
+        "summary": "Find the wall clock at exact POSIX seconds.",
+        "returns": "A list of hour, minute and second.",
+        "example": "(@ zone 0)",
+        "signatures": [
+          [
+            "zone",
+            "instant"
+          ]
+        ]
+      }
+    },
+    "moi-datetime/zones": {
+      "open": {
+        "summary": "Load a named IANA zone from the bundled asset. Reuse this value when converting many instants.",
+        "returns": "An immutable zone for UTC years 1900–2100.",
+        "example": "(@ \"Asia/Tehran\")",
+        "signatures": [
+          [
+            "name"
+          ]
+        ]
+      }
+    }
+  }
+}

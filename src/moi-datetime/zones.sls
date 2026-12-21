@@ -1,0 +1,5 @@
+(library (moi-datetime zones)
+  (export open)
+  (import (chezscheme) (only (moi-datetime) zone) (only (moi canvas) asset-bytes))
+  (define (open name)
+    (zone (asset-bytes "packages/moi-datetime/zones.bin") name)))
