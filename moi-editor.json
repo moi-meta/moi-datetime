@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-datetime": {
       "date": {
@@ -13,7 +13,26 @@
             "month",
             "day"
           ]
-        ]
+        ],
+        "parameters": {
+          "calendar": {
+            "type": "symbol",
+            "description": "Choose gregorian or jalali."
+          },
+          "year": {
+            "type": "integer",
+            "description": "Year in the selected calendar."
+          },
+          "month": {
+            "type": "integer",
+            "description": "Month numbered from 1 through 12."
+          },
+          "day": {
+            "type": "integer",
+            "description": "Day numbered from 1 within the month."
+          }
+        },
+        "since": "0.1.0"
       },
       "date?": {
         "summary": "Recognize a civil date created by this package.",
@@ -23,7 +42,14 @@
           [
             "value"
           ]
-        ]
+        ],
+        "parameters": {
+          "value": {
+            "type": "value",
+            "description": "Value to send."
+          }
+        },
+        "since": "0.1.0"
       },
       "date-calendar": {
         "summary": "Read the calendar of a civil date.",
@@ -33,7 +59,14 @@
           [
             "date"
           ]
-        ]
+        ],
+        "parameters": {
+          "date": {
+            "type": "date",
+            "description": "Civil date to read or convert."
+          }
+        },
+        "since": "0.1.0"
       },
       "date-year": {
         "summary": "Read the year of a civil date.",
@@ -43,7 +76,14 @@
           [
             "date"
           ]
-        ]
+        ],
+        "parameters": {
+          "date": {
+            "type": "date",
+            "description": "Civil date to read or convert."
+          }
+        },
+        "since": "0.1.0"
       },
       "date-month": {
         "summary": "Read the month of a civil date.",
@@ -53,7 +93,14 @@
           [
             "date"
           ]
-        ]
+        ],
+        "parameters": {
+          "date": {
+            "type": "date",
+            "description": "Civil date to read or convert."
+          }
+        },
+        "since": "0.1.0"
       },
       "date-day": {
         "summary": "Read the day of a civil date.",
@@ -63,7 +110,14 @@
           [
             "date"
           ]
-        ]
+        ],
+        "parameters": {
+          "date": {
+            "type": "date",
+            "description": "Civil date to read or convert."
+          }
+        },
+        "since": "0.1.0"
       },
       "convert": {
         "summary": "Convert between Gregorian and Jalali calendars without changing the day. Rejects out-of-range years.",
@@ -74,7 +128,18 @@
             "date",
             "calendar"
           ]
-        ]
+        ],
+        "parameters": {
+          "date": {
+            "type": "date",
+            "description": "Civil date to read or convert."
+          },
+          "calendar": {
+            "type": "symbol",
+            "description": "Choose gregorian or jalali."
+          }
+        },
+        "since": "0.1.0"
       },
       "leap-year?": {
         "summary": "Check whether the chosen calendar has 366 days for this year.",
@@ -85,7 +150,18 @@
             "calendar",
             "year"
           ]
-        ]
+        ],
+        "parameters": {
+          "calendar": {
+            "type": "symbol",
+            "description": "Choose gregorian or jalali."
+          },
+          "year": {
+            "type": "integer",
+            "description": "Year in the selected calendar."
+          }
+        },
+        "since": "0.1.0"
       },
       "days-in-month": {
         "summary": "Count the days of a one-based month, including any leap day.",
@@ -97,7 +173,22 @@
             "year",
             "month"
           ]
-        ]
+        ],
+        "parameters": {
+          "calendar": {
+            "type": "symbol",
+            "description": "Choose gregorian or jalali."
+          },
+          "year": {
+            "type": "integer",
+            "description": "Year in the selected calendar."
+          },
+          "month": {
+            "type": "integer",
+            "description": "Month numbered from 1 through 12."
+          }
+        },
+        "since": "0.1.0"
       },
       "add-days": {
         "summary": "Move by whole calendar days. This is separate from elapsed seconds across a clock change.",
@@ -108,7 +199,18 @@
             "date",
             "days"
           ]
-        ]
+        ],
+        "parameters": {
+          "date": {
+            "type": "date",
+            "description": "Civil date to read or convert."
+          },
+          "days": {
+            "type": "integer",
+            "description": "Signed number of calendar days."
+          }
+        },
+        "since": "0.1.0"
       },
       "add-months": {
         "summary": "Move by calendar months and clamp the day to the last valid day of the result.",
@@ -119,7 +221,18 @@
             "date",
             "months"
           ]
-        ]
+        ],
+        "parameters": {
+          "date": {
+            "type": "date",
+            "description": "Civil date to read or convert."
+          },
+          "months": {
+            "type": "integer",
+            "description": "Signed number of calendar months."
+          }
+        },
+        "since": "0.1.0"
       },
       "format-date": {
         "summary": "Render a date in its own calendar using en, en-US, fa or fa-IR. Styles are numeric (default) or long.",
@@ -135,13 +248,30 @@
             "locale",
             "style"
           ]
-        ]
+        ],
+        "parameters": {
+          "date": {
+            "type": "date",
+            "description": "Civil date to read or convert."
+          },
+          "locale": {
+            "type": "string or symbol",
+            "description": "Language or locale identifier."
+          },
+          "style": {
+            "type": "symbol",
+            "description": "Choose long or numeric.",
+            "default": "numeric"
+          }
+        },
+        "since": "0.1.0"
       },
       "utc": {
         "summary": "Use the fixed zero offset when converting POSIX seconds.",
         "returns": "UTC zone value.",
         "example": "@",
-        "signatures": []
+        "signatures": [],
+        "since": "0.1.0"
       },
       "fixed-offset": {
         "summary": "Make a fixed zone east of UTC in seconds. Absolute value must be less than one day.",
@@ -151,7 +281,14 @@
           [
             "seconds"
           ]
-        ]
+        ],
+        "parameters": {
+          "seconds": {
+            "type": "integer",
+            "description": "Signed seconds east of UTC."
+          }
+        },
+        "since": "0.1.0"
       },
       "zone": {
         "summary": "Look up a case-sensitive IANA name in the matching binary database. For bundled rules use moi-datetime/zones.",
@@ -162,13 +299,25 @@
             "bytes",
             "name"
           ]
-        ]
+        ],
+        "parameters": {
+          "bytes": {
+            "type": "bytevector",
+            "description": "Matching IANA time zone database."
+          },
+          "name": {
+            "type": "string",
+            "description": "Case-sensitive IANA time zone name."
+          }
+        },
+        "since": "0.1.0"
       },
       "zone-version": {
         "summary": "Check the IANA data release used by this package.",
         "returns": "A version string.",
         "example": "@",
-        "signatures": []
+        "signatures": [],
+        "since": "0.1.0"
       },
       "offset-at": {
         "summary": "Find the UTC offset at exact integer POSIX seconds.",
@@ -179,7 +328,18 @@
             "zone",
             "instant"
           ]
-        ]
+        ],
+        "parameters": {
+          "zone": {
+            "type": "zone",
+            "description": "Time zone rules for the conversion."
+          },
+          "instant": {
+            "type": "integer",
+            "description": "POSIX seconds since the Unix epoch."
+          }
+        },
+        "since": "0.1.0"
       },
       "to-instant": {
         "summary": "Resolve a local time. A skipped time always raises. For repeated times select earlier or later explicitly, or reject by default.",
@@ -201,7 +361,40 @@
             "second",
             "overlap"
           ]
-        ]
+        ],
+        "parameters": {
+          "zone": {
+            "type": "zone",
+            "description": "Time zone rules for the conversion."
+          },
+          "date": {
+            "type": "date",
+            "description": "Civil date to read or convert."
+          },
+          "hour": {
+            "type": "integer",
+            "description": "Local hour in 24-hour time."
+          },
+          "minute": {
+            "type": "integer",
+            "description": "Local minute."
+          },
+          "second": {
+            "type": "integer",
+            "description": "Local second."
+          },
+          "overlap": {
+            "type": "symbol",
+            "description": "Select earlier or later for repeated times.",
+            "default": "reject"
+          }
+        },
+        "related": [
+          "local-date",
+          "local-time"
+        ],
+        "errors": "Skipped times raise. Ambiguous times need an explicit overlap policy.",
+        "since": "0.1.0"
       },
       "local-date": {
         "summary": "Find the local date at exact POSIX seconds. Calendar is gregorian or jalali.",
@@ -213,7 +406,22 @@
             "instant",
             "calendar"
           ]
-        ]
+        ],
+        "parameters": {
+          "zone": {
+            "type": "zone",
+            "description": "Time zone rules for the conversion."
+          },
+          "instant": {
+            "type": "integer",
+            "description": "POSIX seconds since the Unix epoch."
+          },
+          "calendar": {
+            "type": "symbol",
+            "description": "Choose gregorian or jalali."
+          }
+        },
+        "since": "0.1.0"
       },
       "local-time": {
         "summary": "Find the wall clock at exact POSIX seconds.",
@@ -224,7 +432,18 @@
             "zone",
             "instant"
           ]
-        ]
+        ],
+        "parameters": {
+          "zone": {
+            "type": "zone",
+            "description": "Time zone rules for the conversion."
+          },
+          "instant": {
+            "type": "integer",
+            "description": "POSIX seconds since the Unix epoch."
+          }
+        },
+        "since": "0.1.0"
       }
     },
     "moi-datetime/zones": {
@@ -236,7 +455,14 @@
           [
             "name"
           ]
-        ]
+        ],
+        "parameters": {
+          "name": {
+            "type": "string",
+            "description": "Case-sensitive IANA time zone name."
+          }
+        },
+        "since": "0.1.0"
       }
     }
   }
