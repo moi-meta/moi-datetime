@@ -2,9 +2,9 @@
 
 Gregorian and Jalali calendar arithmetic, English and Persian formatting and bundled IANA time zones for moi.
 
-**0.3.0** for moi 1.1 · [API reference](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-datetime@0.3.0) · [For moi 1.0.x](https://github.com/moi-meta/moi-datetime/tree/v0.2.0)
+**0.4.0** for moi 2.0.0-beta.1 · [API reference](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-datetime@0.4.0) · [For moi 1.1](https://github.com/moi-meta/moi-datetime/tree/v0.3.0)
 
-Use Gregorian and Jalali dates with IANA time zones in [moi](https://github.com/moi-meta/moi) 1.1.x. Install with `moi add moi-datetime@0.3.0`. The library is MIT licensed.
+Use Gregorian and Jalali dates with IANA time zones in [moi](https://github.com/moi-meta/moi) 2.0.0-beta.1. Install with `moi add moi-datetime@0.4.0`. The library is MIT licensed.
 
 ```scheme
 (import
@@ -64,26 +64,26 @@ Select a call for its parameters, return value, examples and source. For local h
 
 | Call | Purpose |
 | --- | --- |
-| [`(datetime/add-days date days)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/add-days) | Move by whole calendar days. This is separate from elapsed seconds across a clock change. |
-| [`(datetime/add-months date months)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/add-months) | Move by calendar months and clamp the day to the last valid day of the result. |
-| [`(datetime/convert date calendar)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/convert) | Convert between Gregorian and Jalali calendars without changing the day. Rejects out-of-range years. |
-| [`(datetime/date calendar year month day)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/date) | Validate a Gregorian date (years 1–9999) or Jalali date (1278–1479). |
-| [`(datetime/date-calendar date)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/date-calendar) | Read the calendar of a civil date. |
-| [`(datetime/date-day date)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/date-day) | Read the day of a civil date. |
-| [`(datetime/date-month date)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/date-month) | Read the month of a civil date. |
-| [`(datetime/date-year date)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/date-year) | Read the year of a civil date. |
-| [`(datetime/date? value)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/date%3F) | Recognize a civil date created by this package. |
-| [`(datetime/days-in-month calendar year month)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/days-in-month) | Count the days of a one-based month, including any leap day. |
-| [`(datetime/fixed-offset seconds)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/fixed-offset) | Make a fixed zone east of UTC in seconds. Absolute value must be less than one day. |
-| [`(datetime/format-date date locale)`<br>`(datetime/format-date date locale style)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/format-date) | Render a date in its own calendar using en, en-US, fa or fa-IR. Styles are numeric (default) or long. |
-| [`(datetime/leap-year? calendar year)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/leap-year%3F) | Check whether the chosen calendar has 366 days for this year. |
-| [`(datetime/local-date zone instant calendar)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/local-date) | Find the local date at exact POSIX seconds. Calendar is gregorian or jalali. |
-| [`(datetime/local-time zone instant)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/local-time) | Find the wall clock at exact POSIX seconds. |
-| [`(datetime/offset-at zone instant)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/offset-at) | Find the UTC offset at exact integer POSIX seconds. |
-| [`(datetime/to-instant zone date hour minute second)`<br>`(datetime/to-instant zone date hour minute second overlap)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/to-instant) | Resolve a local time. A skipped time always raises. For repeated times select earlier or later explicitly, or reject by default. |
-| [`datetime/utc`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/utc) | Use the fixed zero offset when converting POSIX seconds. |
-| [`(datetime/zone bytes name)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/zone) | Look up a case-sensitive IANA name in the matching binary database. For bundled rules use moi-datetime/zones. |
-| [`datetime/zone-version`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/zone-version) | Check the IANA data release used by this package. |
+| [`(datetime/add-days date days)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/add-days) | Move by whole calendar days. This is separate from elapsed seconds across a clock change. |
+| [`(datetime/add-months date months)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/add-months) | Move by calendar months and clamp the day to the last valid day of the result. |
+| [`(datetime/convert date calendar)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/convert) | Convert between Gregorian and Jalali calendars without changing the day. Rejects out-of-range years. |
+| [`(datetime/date calendar year month day)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/date) | Validate a Gregorian date (years 1–9999) or Jalali date (1278–1479). |
+| [`(datetime/date-calendar date)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/date-calendar) | Read the calendar of a civil date. |
+| [`(datetime/date-day date)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/date-day) | Read the day of a civil date. |
+| [`(datetime/date-month date)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/date-month) | Read the month of a civil date. |
+| [`(datetime/date-year date)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/date-year) | Read the year of a civil date. |
+| [`(datetime/date? value)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/date%3F) | Recognize a civil date created by this package. |
+| [`(datetime/days-in-month calendar year month)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/days-in-month) | Count the days of a one-based month, including any leap day. |
+| [`(datetime/fixed-offset seconds)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/fixed-offset) | Make a fixed zone east of UTC in seconds. Absolute value must be less than one day. |
+| [`(datetime/format-date date locale)`<br>`(datetime/format-date date locale style)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/format-date) | Render a date in its own calendar using en, en-US, fa or fa-IR. Styles are numeric (default) or long. |
+| [`(datetime/leap-year? calendar year)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/leap-year%3F) | Check whether the chosen calendar has 366 days for this year. |
+| [`(datetime/local-date zone instant calendar)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/local-date) | Find the local date at exact POSIX seconds. Calendar is gregorian or jalali. |
+| [`(datetime/local-time zone instant)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/local-time) | Find the wall clock at exact POSIX seconds. |
+| [`(datetime/offset-at zone instant)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/offset-at) | Find the UTC offset at exact integer POSIX seconds. |
+| [`(datetime/to-instant zone date hour minute second)`<br>`(datetime/to-instant zone date hour minute second overlap)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/to-instant) | Resolve a local time. A skipped time always raises. For repeated times select earlier or later explicitly, or reject by default. |
+| [`datetime/utc`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/utc) | Use the fixed zero offset when converting POSIX seconds. |
+| [`(datetime/zone bytes name)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/zone) | Look up a case-sensitive IANA name in the matching binary database. For bundled rules use moi-datetime/zones. |
+| [`datetime/zone-version`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/zone-version) | Check the IANA data release used by this package. |
 
 ### `moi-datetime/zones`
 
@@ -91,4 +91,4 @@ Select a call for its parameters, return value, examples and source. For local h
 
 | Call | Purpose |
 | --- | --- |
-| [`(zones/open name)`](https://moi-meta.github.io/moi/v1.1.0/#moi-datetime@0.3.0/zones/open) | Load a named IANA zone from the bundled asset. Reuse this value when converting many instants. |
+| [`(zones/open name)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-datetime@0.4.0/zones/open) | Load a named IANA zone from the bundled asset. Reuse this value when converting many instants. |
